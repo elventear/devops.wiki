@@ -21,7 +21,6 @@ We do this so that we
 don't get funky Volume Group name with the hostname in it. Rather have the VG
 be `fedora`.
 
-
 After the install, destroy the `/home` logical volume:
 
 ```bash
@@ -41,15 +40,7 @@ You'll need to know `MASTER` and `MINION` host names.
 New system (MINION)
 
 ```bash
-MASTER=XXX.bivio.biz
-umask 027
-dnf -y install salt-minion
-# For some reason this is setup with open perms. Unnecessary
-chmod -R o-rwx /etc/salt
-mkdir /etc/salt/minion.d
-echo "master: $MASTER" > /etc/salt/minion.d/master.conf
-systemctl enable salt-minion
-systemctl start salt-minion
+curl radia.run | bash -s salt <salt-master>
 ```
 
 Master:
@@ -57,6 +48,8 @@ Master:
 ```bash
 service salt-master exec_bash
 salt-key -A
+salt state.apply
+salt state.apply
 ```
 
 Minion:
