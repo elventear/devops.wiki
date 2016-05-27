@@ -37,25 +37,20 @@ using volumes from the docker containers or mounting from NFS.
 
 You'll need to know `MASTER` and `MINION` host names.
 
-New system (MINION)
+Set up minion:
 
 ```bash
-curl radia.run | bash -s salt <salt-master>
+curl radia.run | bash -s salt <salt-master.bivio.biz>
 ```
 
-Master:
+On the master:
 
 ```bash
 service salt-master exec_bash
 salt-key -A
+cd /srv/pillar/minions
+ln -s ../system/<type> <minion.bivio.biz>
 salt state.apply
+# second time after minion restarts
 salt state.apply
 ```
-
-Minion:
-
-```bash
-salt-call -l debug state.apply 2>&1 | tee err
-```
-
-You may need to update iptables on the master with the new minion's IP.
