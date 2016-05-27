@@ -8,19 +8,14 @@ You need to setup the following:
 2. Time: Turn on network time
 3. Software: Minimal install
 4. Disk: Maybe need to reclaim space if machine was installed already. Use default install.
-* Root: set password. Do not create any users.
+5. Begin installation
+6. Root: set password. Do not create any users.
 
-After the install, set the hostname:
+After the install, set the hostname and install salt:
 
 ```bash
-HOST=XXX.bivio.biz
-echo $HOST > /etc/hostname
-hostname $HOST
+curl radia.run | bash -s <hostname> <salt-master>
 ```
-We do this so that we
-don't get funky Volume Group name with the hostname in it. Rather have the VG
-be `fedora`.
-
 After the install, destroy the `/home` logical volume:
 
 ```bash
@@ -43,14 +38,4 @@ Set up minion:
 curl radia.run | bash -s salt <salt-master.bivio.biz>
 ```
 
-On the master:
-
-```bash
-service salt-master exec_bash
-salt-key -A
-cd /srv/pillar/minions
-ln -s ../system/<type> <minion.bivio.biz>
-salt state.apply
-# second time after minion restarts
-salt state.apply
-```
+Follow the instructions for what to do on the master.
