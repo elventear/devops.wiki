@@ -4,10 +4,10 @@
 
 You need to setup the following:
 
-* Network: Set IPv4 manually. Use 8.8.8.8 and 8.8.4.4 for DNS. (Do not set hostname.)
-* Time: Turn on network time
-* Software: Minimal install
-* Disk: Maybe need to reclaim space if machine was installed already. Use default install.
+1. Network: IPv4 manual; DNS 8.8.8.8, 8.8.4.4; Search bivio.biz; (Do not set hostname.)
+2. Time: Turn on network time
+3. Software: Minimal install
+4. Disk: Maybe need to reclaim space if machine was installed already. Use default install.
 * Root: set password. Do not create any users.
 
 After the install, set the hostname:
