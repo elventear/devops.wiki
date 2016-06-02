@@ -240,6 +240,17 @@ initialized.
 
 #### Debugging
 
+##### Syntax error in state module
+
+If there's a syntax or other error in the state module, it will
+output something like:
+
+```text
+Reason: 'radia.cluster_stop' is not available.
+```
+
+Run `python <state module>.py` to debug.
+
 ##### Listing files on master
 
 ```bash
@@ -348,3 +359,8 @@ We make sure the archive happens before removing. With databases,
 you would want to execute an actual backup.
 
 Most other applications it doesn't matter.
+
+#### Execution modules
+
+You must define the module as a package, i.e. the file name must be:
+`salt/_modules/foomod/__init__.py`.
