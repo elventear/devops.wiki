@@ -23,6 +23,8 @@ to that which is started by our MPI cluster.
 * MPI network must be visible (--net=host)
 * Queue manager must be compatible with the above
 * JupyterHub user is not allowed to interact with Docker directly
+* Docker images are user selectable (from an approved list)
+* Jupyter and MPI containers started from same image
 
 #### Research
 
@@ -43,3 +45,16 @@ Once you give end-users Docker access, they have root access
 to your computers. This is unacceptable.
 
 #####
+
+#### Technical Details
+
+
+#### MPI fails badly
+
+There are all kinds of ways MPI fails. For example, if a single
+process dies hard, e.g. SEGV (common in C++ code), then the entire
+MPI job can hang waiting for a response. There don't seem to be
+retries on ssh connections.
+
+MPI opens many ports so in general, you need to turn off the firewall.
+The cluster has to be on a VPC.
