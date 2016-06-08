@@ -18,8 +18,7 @@ store experimental data in `/home`.
 
 The general policy should be to run simulations in `/var/no-archive`.
 
-Our JupyterHub partition is backed up and archived. That probably will
-change, once we are in production.
+Our JupyterHub partition is backed up but not archived.
 
 #### CPU
 
