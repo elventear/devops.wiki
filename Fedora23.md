@@ -14,28 +14,7 @@ You need to setup the following:
 After the install, set the hostname and install salt:
 
 ```bash
-curl radia.run | bash -s <hostname> <salt-master>
-```
-After the install, destroy the `/home` logical volume:
-
-```bash
-umount /home
-vi /etc/fstab
-# Remove /home line
-lvremove /dev/mapper/*-home
+curl radia.run | bash -s fedora-post <hostname> <salt-master>
 ```
 
-We don't use use local space for `/home`, and in others, we need to resize it. We are
-using volumes from the docker containers or mounting from NFS.
-
-#### Salt
-
-You'll need to know `MASTER` and `MINION` host names.
-
-Set up minion:
-
-```bash
-curl radia.run | bash -s salt <salt-master.bivio.biz>
-```
-
-Follow the instructions for what to do on the master.
+Follow the instructions for what to do on the salt master.
