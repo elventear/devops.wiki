@@ -37,10 +37,24 @@ https://kismatic.com/company/qa-with-malte-schwarzkopf-on-distributed-systems-or
 
 #### OpenStack
 
-openstack.org
+http://www.openstack.org/
+
+> OpenStack software controls large pools of compute, storage, and networking resources throughout a datacenter, managed through a dashboard or via the OpenStack API. OpenStack works with popular enterprise and open source technologies making it ideal for heterogeneous infrastructure.
+
+OpenStack is a behemoth. It's powerful for setting up hardware and managing private clouds.
+Does not support queueing or anything else that might be useful to this specific problem.
 
 #### Docker Swarm
 
+https://docs.docker.com/swarm/
+
+> Docker Swarm is native clustering for Docker. It turns a pool of Docker hosts into a single, virtual Docker host. Because Docker Swarm serves the standard Docker API, any tool that already communicates with a Docker daemon can use Swarm to transparently scale to multiple hosts.
+> [...]
+> Docker Swarm is still in its infancy and under active development.
+
+Not clear what the advantage is over starting the container over ssh. You need a list of hosts
+to configure MPI. The sshd has to be running with the appropriate keys for that particular instance
+of the cluster.
 
 #### SLURM
 
@@ -151,17 +165,59 @@ https://research.cs.wisc.edu/htcondor/HTCondorWeek2015/presentations/ThainG_Dock
 
 Importantly, it doesn't support inter-node communication.
 
-#### MPI DVM
+#### MPI Distributed Virtual Machine (DVM)
+
+https://www.open-mpi.org/doc/current/man1/orte-dvm.1.php
+
+> orte-dvm will establish a DVM that can be used to execute subsequent applications. Use of orte-dvm can be advantageous, for example, when you want to execute a number of short-lived tasks. In such cases, the time required to start the ORTE DVM can be a significant fraction of the time to execute the overall application. Thus, creating a persistent DVM can speed the overall execution. In addition, a persistent DVM will support executing multiple parallel applications while maintaining separation between their respective cores.
+
+Designed to support faster instantiation of MPI jobs. Does not support Docker. Unix user access control.
+Is not a queueing system.
 
 #### Globus Toolkit
 
+http://toolkit.globus.org/toolkit/
+
+> The open source Globus® Toolkit is a fundamental enabling technology for the "Grid," letting people share computing power, databases, and other tools securely online across corporate, institutional, and geographic boundaries without sacrificing local autonomy. The toolkit includes software services and libraries for resource monitoring, discovery, and management, plus security and file management. In addition to being a central part of science and engineering projects that total nearly a half-billion dollars internationally, the Globus Toolkit is a substrate on which leading IT companies are building significant commercial Grid products.
+
+Status is unclear. In the
+[CVS repo](http://toolkit.globus.org/toolkit/docs/development/remote-cvs.html),
+last update was from 2011.
+
+Doesn't support Docker. Don't know much else.
+
 #### Grid Engine
+
+http://gridscheduler.sourceforge.net/
+
+> Open Grid Scheduler/Grid Engine is a commercially supported open-source batch-queuing system for distributed resource management. OGS/GE is based on Sun Grid Engine, and maintained by the same group of external (i.e. non-Sun) developers who started contributing code since 2001.
+
+http://blogs.scalablelogic.com/2012/11/running-10000-node-grid-engine-cluster.html
+
+> Recently, we have provisioned a 10,000-node Grid Engine cluster in Amazon EC2 to test the scalability of Grid Engine. As the official maintainer of open-source Grid Engine, we have the obligation to make sure that Grid Engine continues to scale in the modern datacenters.
+> [...]
+> A few things more findings:
+> * We kept sending spot requests to the us-east-1 region until "capacity-not-able" was returned to us. We were expecting the bid price to go sky-high when an instance type ran out but that did not happen.
+> * When a certain instance-type gets mostly used up, further spot requests for the instance type get slower and slower.
+> * At peak rate, we were able to provision over 2,000 nodes in less than 30 minutes. In total, we spent less than 6 hours constructing, debugging the issue caused by the EBS volume limit, running a small number of Grid Engine tests, and taking down the cluster.
+> * Instance boot time was independent of the instance type: EBS-backed c1.xlarge and t1.micro took roughly the same amount of time to boot.
+
+
+Does not support Docker out of the box. Univa community edition does support Docker, but
+the [licensing is a bit strange](http://gridengine.blogspot.com/).
+
+[Another interesting article](http://www.bio-itworld.com/2012/02/15/which-grid-engine.html)
 
 #### PVM
 
-http://www.csm.ornl.gov/pvm/pvm_home.html
+http://www.csm.ornl.gov/pvm/
 
-http://gridscheduler.sourceforge.net/
+> PVM (Parallel Virtual Machine) is a software package that permits a heterogeneous collection of Unix and/or Windows computers hooked together by a network to be used as a single large parallel computer. Thus large computational problems can be solved more cost effectively by using the aggregate power and memory of many computers. The software is very portable. The source, which is available free thru netlib, has been compiled on everything from laptops to CRAYs.
+
+> PVM enables users to exploit their existing computer hardware to solve much larger problems at minimal additional cost. Hundreds of sites around the world are using PVM to solve important scientific, industrial, and medical problems in addition to PVM's use as an educational tool to teach parallel programming. With tens of thousands of users, PVM has become the de facto standard for distributed computing world-wide.
+
+Does not support Docker. Is a competitor to MPI so really not applicable.
+
 
 #### OpenLava - Teraproc
 
