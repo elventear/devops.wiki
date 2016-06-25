@@ -53,7 +53,6 @@ on the page, which eliminates their utility for easy selection. Rather,
 you should use classes for everything. The same thing with Salt: you should
 use the Pillar for everything.
 
-
 #### Not Fail Fast
 
 Salt is not fail fast. You can set `failhard: true` in the master
@@ -93,6 +92,7 @@ hub.com/biviosoftware/salt-conf/blob/20570d3de26a887bbb0e7eef6d1ecb7d00a94615/sr
 which should be `mkdir -m 750 -p /foo/bar`. These two commands are identical, because `-p` doesn't do anything (or fail) when the directory exists.
 * You need a "reactor" to initialize the minion properly. See [minion start reactor](https://docs.saltstack.com/en/latest/topics/reactor/index.html#minion-start-reactor)
 * systemd needs to be reloaded whenever a unit file changes so you have to write:
+
 ```
 jupyterhub:
   service.running:
@@ -106,6 +106,7 @@ jupyterhub:
       - file: {{ zz.systemd_service }}
       - cmd: jupyterhub-image
 ```
+
 Understanding the difference between onchanges and watch is unclear. The doc say watch is deprecated in favor of onchanges, but that's not true. You wan this state to run even if there are no changes.
 
 * Naming is a huge issue, because there is no scoping. Including a state file is flat, that is, the names have no package prefix. It's like programming in C. [See a sample discussion](http://grokbase.com/t/gg/salt-users/151gq0f54n/state-namespace-and-hierarchy-best-practices)
@@ -237,6 +238,41 @@ global.
 We wrap all states with an init so instead, we just check
 a global variable to detect if the module needs to be
 initialized.
+
+#### Inconsistency
+
+Systemd's firewalld is supported, but it's inconsistent from other
+modules in that the entire state must be defined in a single
+state declaration. Consider:
+
+```yaml
+public:
+  firewalld.present:
+    - ports:
+      - 999/tcp
+```
+
+This will enable port 999 in the public zone. However, all other
+ports in /etc/firewalld/zones/public.xml will be cleared. And,
+things like `masquerade` will be turned off, because the
+default value is False.
+
+The systctl state module only supports setting a single value:
+
+```yaml
+vm.swappiness:
+  sysctl.present:
+    - value: 20
+```
+
+What you want is to configure sysctl in groups:
+
+```yaml
+my_systctl_conf:
+  sysctl.present:
+  vm.swappiness: 20
+  vm.dirty_background_ratio: 1
+```
 
 #### Debugging
 

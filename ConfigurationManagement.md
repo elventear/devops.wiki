@@ -75,18 +75,22 @@ be able to vet the code. We can require it to be compiled in a Docker image,
 however.
 
 Our goals are therefore rather different than webapp environments. Here's
-the list:
+the list in alphabetical (not priority) order:
 
-* Pull or push
-* Deferred updates for busy nodes
 * Atomic updates for clusters
 * Authoritative management (master imposes state on nodes)
-* Staging: dev, alpha, beta, prod
-* Continuous deployment to alpha and beta
-* Staging of OS updates on our schedule
-* Declarative CM state with modular extensions
 * Automatic bootstrap (PXE)
+* Continuous deployment to alpha and beta
+* Declarative CM state with modular extensions
+* Deferred updates for busy nodes
+* Docker
 * Fedora
+* Pull or push
+* Remote execution: arbitrary commands
+* Staging of OS updates on our schedule
+* Staging: dev, alpha, beta, prod
+* Test: unit and acceptance
+* Undo: delete configuration upon removal from master
 
 Some of this is not required today.
 
@@ -110,7 +114,7 @@ architecture.
 See [our Salt configuration](https://github.com/biviosoftware/salt-conf)
 for more details
 
-....GIBBERISH FOLLOWS....
+#### ....GIBBERISH FOLLOWS....
 
 Deferred updates are not necessary today. Salt (nor any other CM) supports
 this afaik. We will have to build something on top of the CM to handle this case.
