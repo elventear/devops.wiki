@@ -11,9 +11,9 @@ Vagrant.configure(2) do |config|
 end
 ```
 
-You'll need to install guest additions to match your host so use 
-[bivio_vagrant_ssh](https://github.com/biviosoftware/home-env/blob/master/bin/bivio_vagrant_ssh), which 
-will be faster in any event, because it caches the ssh command. 
+You'll need to install guest additions to match your host so use
+[bivio_vagrant_ssh](https://github.com/biviosoftware/home-env/blob/master/bin/bivio_vagrant_ssh), which
+will be faster in any event, because it caches the ssh command.
 
 ### Private network
 
@@ -49,6 +49,18 @@ Clear your arp cache. On Linux and Mac OS X:
 sudo arp -a -d
 ```
 
+### timesyncd
+
+You will need ntp synchronization:
+
+```bash
+sudo su -
+mkdir -p /etc/systemd/system/systemd-timesyncd.service.d
+echo -e "[Unit]\nConditionVirtualization=" > /etc/systemd/system/systemd-timesyncd.service.d/allow_virt.conf
+systemctl daemon-reload
+systemctl enable systemd-timesyncd.service
+systemctl start systemd-timesyncd.service
+```
 
 ### Dump vm info
 
@@ -114,8 +126,8 @@ vboxmanage modifyvm my_vm --hostonlyadapter2 vboxnet5
 vboxmanage modifyvm my_vm --nic2 hostonly
 ```
 
-Then you have to modify your network config to be static. We have DNS 
-hostnames `z1.bivio.biz` (host), `z2.bivio.biz` (first guest), etc. This allows you 
+Then you have to modify your network config to be static. We have DNS
+hostnames `z1.bivio.biz` (host), `z2.bivio.biz` (first guest), etc. This allows you
 to setup SSL with `*.bivio.biz` cert.
 
 I'd recommend using a block, say, `z10`, `z11`, and `z12` to setup a cluster associated with one application
@@ -183,7 +195,7 @@ curl https://raw.githubusercontent.com/biviosoftware/utilities/master/bin/fixup-
 Sometimes vagrant screws up and deletes the files in `.vagrant` in the vagrant instance directory. The VM
 is still there in VirtualBox, you just have to reattach it.
 
-It wasn't too hard to figure out if the machine is still there. Do a netstat -an and look for 
+It wasn't too hard to figure out if the machine is still there. Do a netstat -an and look for
 listening on ports like 2222 (and up). You can ssh manually to it:
 
 ```
@@ -196,14 +208,14 @@ You can find your lost VM with VBoxManage, too:
 VBoxManage list vms
 ```
 
-This list is in order of creation. Make sure you pick the first one, because `vagrant up` (which 
+This list is in order of creation. Make sure you pick the first one, because `vagrant up` (which
 probably destroyed your `.vagrant` directory) may have added a new entry. Here's an example entry:
 
 ```
 "bdev_default_1413228406337_54539" {47d5386a-2004-40f5-859c-13ff9945f012}
 ```
 
-The key bits are the `id` which is `47d5386a-2004-40f5-859c-13ff9945f012` and the first ten digits in the box 
+The key bits are the `id` which is `47d5386a-2004-40f5-859c-13ff9945f012` and the first ten digits in the box
 name (`1413228406`) are used by Vagrant.
 
 You are then going to have to edit `~/.vagrant.d/data/machine-index/index`.
@@ -235,13 +247,13 @@ there.
 The `index_uuid` that Vagrant creates is 2e88f6eed0f94ba49e9c95d0426f7895 in this example.
 
 If your machine is still running, you'll need to update this file to change `state` to `running`. You can
-tell if a machine is running by: 
+tell if a machine is running by:
 
 ```
 VBoxManage list runningvms
 ```
 
-You now need to create the files in `.vagrant/machines/default/virtualbox/`. With the above example data, 
+You now need to create the files in `.vagrant/machines/default/virtualbox/`. With the above example data,
 here's the script:
 
 ```
