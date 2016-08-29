@@ -5,6 +5,15 @@ more space to describe the checkin. Don't just write a long line. You can hit re
 are on the command line, e.g.
 
 ```sh
+git commit -am 'sometimes amazon screws up contents
+Had to check numberInner to see if it exists'
+```
+
+This will show up as this in GitHub:
+
+```text
+sometimes amazon screws up contents  …
+robnagler committed 4 minutes ago
 ```
 
 ### Latest git on CentOS
