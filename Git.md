@@ -1,3 +1,12 @@
+### Commit Messages
+
+Make sure you checkin a "subject" which is up to 50 characters followed by a newline if you need 
+more space to describe the checkin. Don't just write a long line. You can hit return if you
+are on the command line, e.g.
+
+```sh
+```
+
 ### Latest git on CentOS
 
 ```
