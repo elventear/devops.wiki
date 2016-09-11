@@ -1,5 +1,22 @@
 # Random Uncategorized Notes
 
+### sudo
+
+Pros:
+* Don't stay in "root"
+* Logging
+* Restrict commands per user
+
+Cons:
+* One password to become root. 
+* Accidental execution of root commands in shell history
+* Not in "root thinking" mode
+* Stay logged into root (unless remove "ticket" manually), it's easier and clearer if you are in a root shell. You just logout after getting done with the session. The visual queue is clearer that the shell has root access.
+
+If you have a non-longer-trusted user, who should no longer be an admin, you remove their account completely. You don't just "demote" by removing sudo. They could have left behind a trojan or daemon so you need a clean sweep of all systems, even ones where the user didn't have root access, but had an account.
+
+As soon as you have the ability to write a file as root, you can overwrite any binary or shell init file for any user. That's all that's needed to escalate privileges so sudo isn't really protecting anything. You have to restrict not only what commands but also the targets. This gets tricky if the purpose of sudo is to give access in the first place.
+
 ### The Amortization Problem
 
 One important point about the cloud is that it upgrades synchronously. I've been getting the SLURM list for a while, and, quite often, I see messages like the one appended. The problematic part for me is "let's say node01 has this: CPUs=4, and Gres=gpu:1; and node02 has this: CPUs=4, and no GPU."
