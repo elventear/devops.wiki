@@ -1,4 +1,284 @@
-### Commit Messages
+## Fundamentals
+
+Traditional *Version Control Systems* (VCS), like SVN, have a very simple semantics where information changes recorded are linear. In contrast, Git provides non-linear semantics and an user interface (UI) that is not very intuitive, which can create confusion when we try to apply the same model as a linear VCS. Therefore, it is important to understand some basic concepts about Git in order to understand better what the different operations are doing to the repository.
+
+### The Git commit tree
+
+Git is a non-linear VCS, information stored within the a Git repository is representable as a graph where each node is product of performing some operation on the graph. The database that stores the graph is immutable and append-only.
+
+<img src="Git/Git-Commit-Tree.png" width="400px" alt="Example Git Tree">
+
+In the image above we see an example repository, displaying each commit alongside it's corresponding node in the commit tree and and it's unique hash which give a way to address each node.
+
+### Git references
+
+References (or "refs") exists to make interaction with the commit tree easier. A reference is just a human readable label that contains a pointer to right commit hash. Branches, tags, remotes are all forms of refrences.
+
+:bulb: References, do not hold the information in Git database; it is held within the commit tree, and as we mentioned previously the commit tree is immutable. Sometimes, we might operate on the Git repo and leave it in undesirable place from which we will want to back track. It is important to remember that old state is still inside the tree and all we have to do is change the references to right commit address. Later we will show a few techniques to achieve this.
+
+Git provides a special reference named `HEAD` for the current address that refers to the state that is checked out inside the *working directory* (See below)
+
+### Git repo state
+
+A Git repo is composed by three different states that are independent but related:
+
+* **Working Directory:** when a new Git repository is cloned what the user sees is within a directory all the files that Git repository contains.
+* **Staging Index:** provides an intermediate space where the user can add changes from the working directory, without adding them to the commit tree. 
+* **Commit Tree:** when changes in the staging index are ready, they are added to the commit tree and given a hash address.
+
+## Basic Git operations
+
+### Clone
+
+Create local copy of a repo. It is important to highlight that the local copy is complete and independent from its source. Git supports various protocols and can perform copies from local filesystems to remote servers via the network:
+
+```sh
+git clone [<options>] <repo> [<dir>]
+```
+
+If `[<dir>]` is missing, Git will create a new directory in the current working directory with the same name as the repo. The repo name depends on the protocol being used.
+
+Useful examples:
+
+```sh
+# Local filesystem clone
+git clone /Path/To/Git/Repo/Dir
+
+# Remote HTTPS clone from GitHub
+git clone https://github.com/radiasoft/devops.git
+
+# Remote SSH clone from GitHub
+git clone ssh://git@github.com:radiasoft/devops.git
+```
+
+[`git-clone`](https://git-scm.com/docs/git-clone) man page.
+
+### Branch
+
+Branches provide a way to track different set of changes on the same repo, without having to deal with possible conflicts arising from concurren modifications to the same areas in the repo. As we explained previously, a branch is only a reference within the repo, that points at the latest commit that has occurrent within a branch of the commit tree. 
+
+In our example repo, in the image above, we start with two branches, `my_branch` and `master`, both initially pointing to the same address (`2d52a68`). After changes in each branch occur separately we see they diverged into addresses `243742d` and `04d25ed` respectively.
+
+The `git branch` command allows to create a new branch or list the available branches. 
+
+Useful examples:
+
+```sh
+# Create new branch challed 'branch_name' pointing 
+# to the same address 
+# that points to HEAD
+git branch branch_name
+
+# List local branches
+git branch
+
+# List remote branches
+git branch -r
+
+# Delete branch named 'branch_name'
+git branch -d branch_name
+
+# Rename branch 'branch_name' to 'new_branch_name'
+git branch -m branch_name new_branch_name
+
+# Make the current branch track 'branch_name' branch within the 'radiasoft' remote
+
+git branch -u radiasoft branch_name
+```
+
+[`git-branch`](https://git-scm.com/docs/git-branch) man page.
+
+### Checkout
+
+Change the `HEAD` reference to point to a different address, affecting the *working directory* accordingly.
+
+```sh
+git checkout [<options>] <branch>
+```
+
+Useful examples:
+
+```sh
+# Checkout the latest commit within the master branch
+git checkout master
+
+# Checkout an address within the git repo, and label it 
+# as a branch called 'new_branch_name'
+git checkout -b new_branch_name 2d52a68
+
+# Force a checkout, throwing away local modifications
+git checkout -f masterokaa
+```
+
+[`git-checkout`](https://git-scm.com/docs/git-checkout) man page.
+
+### Staging
+
+Adds changes from the *working directory* to *staging index*. The `git add` provides the interface do staging.
+
+Useful examples:
+
+```sh
+# Add a new file to be tracked, or add new changes to 
+# an already tracked file to the staging index
+git add path/to/file
+
+# Add to the staging index all the changes of already 
+#tracked files
+git add -u
+```
+
+[`git-add`](https://git-scm.com/docs/git-add) man page.
+
+### Commit
+
+Store changes within the commit tree.
+
+:bulb: Changes con come either from the was is in the *staging index* or directly from the *working directory*, depending on how the command is invoked.
+
+:bulb: Each commit requires a *commit message* to document the changes being recorded. If a commit message is not provided on the command line, Git will provide an editor where the commit message can be written.
+
+Useful examples:
+
+```sh
+# Commit the staging index
+git commit
+
+# Commit the staging index and provide a commit message
+git commit -m 'this is my commit message'
+
+# Commit all changes in tracked files
+git commit -a
+
+# Commit changes within a specific file
+git commit /path/to/file
+```
+
+[`git-commit`](https://git-scm.com/docs/git-commit) man page.
+
+### Remote
+
+Provide alias for an external repository to track.
+
+:bulb: When a repo is cloned, Git will assign by default the name *origin* to the repo  
+
+Useful examples:
+
+```sh
+# Add a remote repo in the same filesystem as 'fs_remote'
+git remote add fs_remote /path/to/repo
+
+# Add a github repo as 'radiasoft'
+git remote add radiasoft ssh://git@github.com:radiasoft/devops.git
+
+# Rename remote from 'old_name' to 'new_name'
+git remote rename old_name new_name
+
+# Remove remote 'to_remove'
+git remote remove to_remove
+
+# List registered remotes with their URIs
+```
+
+[`git-remote`](https://git-scm.com/docs/git-remote) man page.
+
+### Fetch
+
+Synchronize locate commit tree state with a remote repository.
+
+:bulb: Git is a Distributed VCS (DVCS), which means each copy is complete and indepent from one antoher. Fetching will retrieve any new changes contained in the remote repo and make them available within the local commit tree.
+
+:bulb: When a new remote is fetched, all the branches of the remote will be available locally using the following naming schema `remote_name/remote_branch_name`.
+
+Useful examples:
+
+```sh
+# Fetch remote named 'radiasoft'
+git fetch radiasoft
+
+# Fetch all remotes
+git fetch --all
+
+# Fetch tags from remote
+git fetch --tags
+```
+
+[`git-fetch`](https://git-scm.com/docs/git-fetch) man page.
+
+### Merge
+
+Creates a new commit in local tree that is product of joining the state of `HEAD` and the state pointed by another address or reference in the tree. 
+
+:warning: Git will use some logic to try to complete the merge automatically, but sometimes the changes can confuse this logic. It is up to the user to fix the conflicts and complete the merge manually.
+
+Useful examples:
+
+```sh
+# Merge local branch named 'my_branch' to `HEAD`
+git merge my_branch
+
+# Merge branch named 'their_branch' from remote
+# `radiasoft` to `HEAD`
+git merge radiasoft/their_branch
+```
+
+[`git-merge`](https://git-scm.com/docs/git-merge) man page.
+
+### Pull
+
+Performs a fetch and merge in one step. 
+
+Useful examples:
+
+```
+# Pull the remote tracking branch into the current
+git pull
+
+# Pull 'branch_name' branch into from 'radiasoft' 
+# remote into the current
+git pull radiasoft branch_name
+```
+
+[`git-pull`](https://git-scm.com/docs/git-pull) man page.
+
+### Push
+
+Send changes from the local branch to a remote repository.
+
+Useful examples:
+
+```sh
+# Push to the remote tracking branch
+git push
+
+# Push and set as tracking branch
+git push -u radiasoft destination_branch
+
+# Git push to 'radiasoft' remote the contents from
+# local branch 'my_branch' into the remote branch
+# 'their_branch'
+git push radiasoft my_branch:their_branch
+
+# Delete remote branch named 'their_branch'
+git push radiasoft :their_branch
+```
+
+
+[`git-push`](https://git-scm.com/docs/git-push) man page.
+
+### Rebase
+
+[`git-rebase`](https://git-scm.com/docs/git-rebase) man page.
+
+## Example Workflows
+
+See the following links for some example operations:
+
+* [Merging](Git-Workflow-Merge.md)
+* [Undoing changes](Git-Workflow-Undo-Changes.md)
+
+
+## Commit Messages
 
 Make sure you checkin a "subject" which is up to 50 characters followed by a newline if you need 
 more space to describe the checkin. Don't just write a long line. You can hit return if you
@@ -16,7 +296,7 @@ sometimes amazon screws up contents  …
 robnagler committed 4 minutes ago
 ```
 
-### Latest git on CentOS
+## Latest git on CentOS
 
 ```
 rpm -U http://pkgs.repoforge.org/rpmforge-release/rpmforge-release-0.5.3-1.el6.rf.x86_64.rpm
@@ -24,7 +304,7 @@ perl -pi.bak -e '!$first && s/(?<=enabled = )0/1/ && $first++' /etc/yum.repos.d/
 yum install -y git
 ```
 
-### Merging a branch into master
+## Merging a branch into master
 
 Branch `xyz` needs to be merged into the `master`, and there are no conflicts, that is, `xyz` is ahead of `master` and not "behind":
 
@@ -106,7 +386,7 @@ git stash
 git stash drop
 ```
 
-### Vagrant, Windows, and Git
+## Vagrant, Windows, and Git
 
 If you are running Vagrant with Linux (guest) on Windows (host) and you want to share 
 your git folder, you will need to turn off filemode checking. If you don't, Git will
