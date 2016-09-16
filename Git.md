@@ -266,17 +266,24 @@ git push radiasoft :their_branch
 
 [`git-push`](https://git-scm.com/docs/git-push) man page.
 
+### Reset
+
+[`git-reset`](https://git-scm.com/docs/git-reset) man page.
+
 ### Rebase
 
 [`git-rebase`](https://git-scm.com/docs/git-rebase) man page.
+
+### Reflog
+
+[`git-reflog`](https://git-scm.com/docs/git-reflog) man page.
+
 
 ## Example Workflows
 
 See the following links for some example operations:
 
 * [Merging](Git-Workflow-Merge)
-* [Undoing changes](Git-Workflow-Undo-Changes)
-
 
 ## Commit Messages
 
