@@ -81,8 +81,8 @@ git branch -d branch_name
 # Rename branch 'branch_name' to 'new_branch_name'
 git branch -m branch_name new_branch_name
 
-# Make the current branch track 'branch_name' branch within the 'radiasoft' remote
-
+# Make the current branch track 'branch_name' branch 
+# within the 'radiasoft' remote
 git branch -u radiasoft branch_name
 ```
 
@@ -274,8 +274,8 @@ git push radiasoft :their_branch
 
 See the following links for some example operations:
 
-* [Merging](Git-Workflow-Merge.md)
-* [Undoing changes](Git-Workflow-Undo-Changes.md)
+* [Merging](Git-Workflow-Merge)
+* [Undoing changes](Git-Workflow-Undo-Changes)
 
 
 ## Commit Messages
