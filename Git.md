@@ -92,6 +92,8 @@ git branch -u radiasoft branch_name
 
 Change the `HEAD` reference to point to a different address, affecting the *working directory* accordingly.
 
+:bulb: Checkout can also be used to undo changes in the working directoy.
+
 ```sh
 git checkout [<options>] <branch>
 ```
@@ -107,7 +109,13 @@ git checkout master
 git checkout -b new_branch_name 2d52a68
 
 # Force a checkout, throwing away local modifications
-git checkout -f masterokaa
+git checkout -f master
+
+# Revert changes in file README.md
+git checkout path/to/README.md
+
+# Revert README.md to the sate in branch `my_branch`
+git checkout my_branch -- path/to/README.md
 ```
 
 [`git-checkout`](https://git-scm.com/docs/git-checkout) man page.
@@ -263,20 +271,7 @@ git push radiasoft my_branch:their_branch
 git push radiasoft :their_branch
 ```
 
-
 [`git-push`](https://git-scm.com/docs/git-push) man page.
-
-### Reset
-
-[`git-reset`](https://git-scm.com/docs/git-reset) man page.
-
-### Rebase
-
-[`git-rebase`](https://git-scm.com/docs/git-rebase) man page.
-
-### Reflog
-
-[`git-reflog`](https://git-scm.com/docs/git-reflog) man page.
 
 
 ## Example Workflows
