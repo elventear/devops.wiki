@@ -409,6 +409,84 @@ git checkout path/to/file
 
 ### Reflog
 
+When performing history rewriting, typically `git reset`, we overwrite the reference pointers to a new Git commit address. When going back in history, git will change `HEAD` to new address and discard, from the point of view of references, all the future changes. 
+
+For example, given a repository with the following structure, for branch `master`:
+
+```
+* 1d7261c new
+*   2512b58 Merge branch 'branch'
+|\
+| * 8ecb709 Change a and c
+* | f3b84b3 Change b and c
+* |   44dfdec Merge branch 'branch'
+|\ \
+| |/
+| * 153740e add c
+* | 7d7d0a2 add b
+|/
+* 46de418 add a
+```
+
+If we perform a `reset` to return the repo to a previous commit:
+
+```sh
+git commit reset --hard HEAD~3
+HEAD is now at 44dfdec Merge branch 'branch'
+```
+
+The repo will show the following tree for `master`:
+
+```
+*   44dfdec Merge branch 'branch'
+|\
+| * 153740e add c
+* | 7d7d0a2 add b
+|/
+* 46de418 add a
+```
+
+Comparing with the previous graph, we can see that there is a lot of state missing. We have made `HEAD` for `master` point to `44dfdec`. 
+
+:bulb: As we have mentioned previously, the Git commit tree is immutable, so while we cannot see the future state after we effectively traveled back in commit-time with `git reset`, the state is still stored within the repo.
+
+If we need to recover some of that state, we can use `git reflog`, which will return a list of the previous commands issued within the repo and the `HEAD` value for that command:
+
+```sh
+git reflog
+44dfdec HEAD@{0}: reset: moving to HEAD~3
+1d7261c HEAD@{1}: reset: moving to 1d7261c
+2512b58 HEAD@{2}: checkout: moving from f3b84b38591c2b51f79cf0dc354d024dbfb5d7d4 to master
+f3b84b3 HEAD@{3}: checkout: moving from master to HEAD~1
+2512b58 HEAD@{4}: reset: moving to HEAD~1
+1d7261c HEAD@{5}: commit: new
+2512b58 HEAD@{6}: commit (merge): Merge branch 'branch'
+f3b84b3 HEAD@{7}: commit: Change b and c
+44dfdec HEAD@{8}: checkout: moving from branch to master
+8ecb709 HEAD@{9}: commit: Change a and c
+153740e HEAD@{10}: checkout: moving from master to branch
+44dfdec HEAD@{11}: checkout: moving from branch to master
+153740e HEAD@{12}: reset: moving to HEAD~1
+6d94462 HEAD@{13}: checkout: moving from master to branch
+44dfdec HEAD@{14}: reset: moving to HEAD~1
+dd78fce HEAD@{15}: checkout: moving from branch to master
+6d94462 HEAD@{16}: commit: update c
+153740e HEAD@{17}: checkout: moving from master to branch
+dd78fce HEAD@{18}: commit: update c
+44dfdec HEAD@{19}: checkout: moving from 7d7d0a244a58a95c4017c497199305011010a335 to master
+7d7d0a2 HEAD@{20}: checkout: moving from master to HEAD~1
+44dfdec HEAD@{21}: merge branch: Merge made by the 'recursive' strategy.
+7d7d0a2 HEAD@{22}: checkout: moving from branch to master
+153740e HEAD@{23}: commit: add c
+46de418 HEAD@{24}: checkout: moving from master to branch
+7d7d0a2 HEAD@{25}: commit: add b
+46de418 HEAD@{26}: commit (initial): add a
+```
+
+We can see that the `HEAD@{0}` in the reflog points to our current `HEAD`. The previous entry, `HEAD@{1}` is `HEAD` before issuing the last command; we can match the SHA addresss, `1d7261c` to the first graph in this section.
+
+If we wanted to return that point in commit-time, we can just issue `git reset --hard 1d7261c` and our current `HEAD` will go back to where we were initially.
+
 [`git-reflog`](https://git-scm.com/docs/git-reflog) man page.
 
 ### Useful links
