@@ -378,15 +378,42 @@ http://chimera.labs.oreilly.com/books/1230000000561/index.html
 http://scottchacon.com/2011/08/31/github-flow.html
 http://git-scm.com/book/en/v2
 
-### git undo a commit
+## Undoing
 
-There doesn't seem to be an undo in git, but you can do this:
+### Unstaged changes
 
+`git checkout path/to/modified/file` will drop all the outstanding changes in a file and revert it to the state pointed by `HEAD` or the value in the staging index.
+
+### Staged changes
+
+If you want to remove previously staged changes while still keeping the changed file intact, you can do `git reset HEAD path/to/file`.
+
+### Incomplete merges
+
+`git merge --abort` allows you to drop an incomplete merge and return to the previous `HEAD` value before the merge started.
+
+### Undoing a commit at Working Directory level
+
+`git revert <reference or sha>` will generate a new commit on top of the current `HEAD` 
+
+### Undoing a commit at a File level
+
+Changing a single file to different commit requires the following steps
+
+```sh
+git reset <reference or sha> -- path/to/file
+git checkout path/to/file
 ```
-git reset --soft HEAD~1
-git stash
-git stash drop
-```
+
+## Advanced Topics
+
+### Reflog
+
+[`git-reflog`](https://git-scm.com/docs/git-reflog) man page.
+
+### Useful links
+* [Reset, Checkout, and Revert](https://www.atlassian.com/git/tutorials/resetting-checking-out-and-reverting).
+* [Merging vs. Rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing/summary).
 
 ## Vagrant, Windows, and Git
 
@@ -416,3 +443,10 @@ do so explicitly:
 ```
 git update-index --chmod=+x <some-file>
 ```
+
+## Useful tools
+
+* [SourceTree](https://www.sourcetreeapp.com)
+* [tig](https://github.com/jonas/tig)
+* [gitk](https://git-scm.com/docs/gitk)
+* [GitHub Desktop](https://desktop.github.com)
