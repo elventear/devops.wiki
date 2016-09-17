@@ -394,11 +394,11 @@ If you want to remove previously staged changes while still keeping the changed 
 
 ### Undoing a commit at Working Directory level
 
-`git revert <reference or sha>` will generate a new commit on top of the current `HEAD` 
+`git revert <reference or sha>` will generate a new commit on top of the current `HEAD` .
 
 ### Undoing a commit at a File level
 
-Changing a single file to different commit requires the following steps
+Changing a single file to different commit requires the following steps:
 
 ```sh
 git reset <reference or sha> -- path/to/file
